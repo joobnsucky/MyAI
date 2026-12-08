@@ -1,21 +1,60 @@
-# Claude 터미널 챗봇
+# Claude 챗봇
 
-Anthropic 공식 Python SDK로 최신 모델 **Claude Opus 5.5**(`claude-opus-5-5`)와 대화하는 예제입니다.
+터미널(명령 창)에서 **AI Claude와 채팅하듯 대화할 수 있는** 프로그램입니다.
+가장 최신 모델인 Claude Opus 5.5를 사용합니다.
 
-## 특징
+## 무엇을 할 수 있나요?
 
-- **스트리밍**: 답변이 생성되는 대로 바로 출력
-- **적응형 사고(adaptive thinking)**: 문제 난이도에 따라 모델이 생각할 양을 스스로 조절
-- **effort 조절**: `--effort low|medium|high|xhigh|max`로 생각의 깊이와 비용을 선택 (기본 `medium`)
-- **대화 기록 유지**: 이전 대화를 기억하며, `reset`으로 초기화
-- **서버 측 fallback**: 안전 분류기가 응답을 거절하면 다른 모델이 자동으로 이어서 답변
+- **바로바로 보이는 답변**: 답이 다 만들어질 때까지 기다리지 않고, 쓰이는 대로 한 글자씩 화면에 나옵니다.
+- **앞의 대화 기억**: "내 이름은 철수야" 다음에 "내 이름이 뭐지?"라고 물으면 기억해서 답합니다.
+- **알아서 생각하기**: 쉬운 질문은 바로 답하고, 어려운 질문은 더 오래 생각한 뒤 답합니다.
+- **자동 재시도**: AI가 답변을 거절하면 다른 AI가 대신 이어서 답합니다.
 
-## 실행 방법
+## 사용 방법
+
+### 1. 준비 (처음 한 번만)
 
 ```bash
 pip install -r requirements.txt
-ant auth login              # 또는 export ANTHROPIC_API_KEY=...
-python chatbot.py --effort medium
 ```
 
-종료는 `exit` 또는 Ctrl+C 입니다.
+그다음 Claude API를 쓸 수 있도록 로그인합니다. 둘 중 하나만 하면 됩니다.
+
+```bash
+ant auth login                      # 방법 1: 브라우저로 로그인
+export ANTHROPIC_API_KEY=내_API_키   # 방법 2: API 키 직접 입력
+```
+
+### 2. 실행
+
+```bash
+python chatbot.py
+```
+
+이렇게 대화합니다.
+
+```
+나> 안녕! 너는 누구야?
+Claude> 안녕하세요! 저는 Anthropic이 만든 AI 조수 Claude입니다. ...
+```
+
+### 사용 중 쓸 수 있는 명령
+
+| 입력 | 하는 일 |
+|---|---|
+| `reset` | 지금까지의 대화를 잊고 새로 시작 |
+| `exit` 또는 Ctrl+C | 프로그램 종료 |
+
+## 생각의 깊이 바꾸기 (선택)
+
+`--effort` 옵션으로 AI가 답하기 전에 얼마나 깊이 생각할지 정할 수 있습니다.
+
+```bash
+python chatbot.py --effort high
+```
+
+| 값 | 특징 |
+|---|---|
+| `low` | 가장 빠름, 간단한 대화에 적당 |
+| `medium` | 기본값, 대부분의 질문에 적당 |
+| `high`, `xhigh`, `max` | 점점 더 꼼꼼해지지만 느리고 비용이 늘어남 |
